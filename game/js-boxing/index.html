@@ -78,13 +78,15 @@
         </section>
 
         <section class="message-box">
-          <p id="status" class="status">Land the first punch!</p>
-          <ul id="log" class="log"></ul>
+          <p id="status" class="status" role="status">Land the first punch!</p>
+          <div role="log" aria-label="Fight log">
+            <ul id="log" class="log"></ul>
+          </div>
         </section>
       </section>
     </main>
 
-    <script src="https://cdn.babylonjs.com/babylon.js"></script>
+    <script src="https://cdn.babylonjs.com/v9.40.0/babylon.js" integrity="sha384-mdnVsGJ6suVHrFvTeLjfryAQIDQon85SwJnFnIYop1mb0jmeURr46W+fUfFtBg41" crossorigin="anonymous"></script>
     <script src="script.js"></script>
   </body>
 </html>

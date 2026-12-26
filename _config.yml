@@ -1,1 +1,5 @@
 theme: jekyll-theme-cayman
+
+# Old library sources and demo pages. Nothing on the site loads these any more.
+exclude:
+  - bower_components/
