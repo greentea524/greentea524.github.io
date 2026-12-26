@@ -3,6 +3,7 @@ import Tile from "./Tile.js"
 import TouchEvent from './touchevent.js'
 const gameBoard = document.getElementById("game-board")
 const scoreBoard = document.querySelector(".scoreboard")
+const scoreStatus = document.querySelector("[data-score-status]")
 const level = document.querySelector(".level")
 const grid = new Grid(gameBoard)
 let score = 0;
@@ -78,6 +79,7 @@ async function handleSwipe(event)
 }
 function refreshScore() {
   scoreBoard.innerHTML = score;
+  scoreStatus.textContent = `Score: ${score}`;
 }
 
 async function handleInput(e) {

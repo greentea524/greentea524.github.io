@@ -8,7 +8,10 @@ const camera = new THREE.PerspectiveCamera(
 );
 const renderer = new THREE.WebGLRenderer();
 renderer.setSize(window.innerWidth, window.innerHeight);
-document.body.appendChild(renderer.domElement);
+const gameRoot = document.getElementById("game");
+renderer.domElement.setAttribute("role", "img");
+renderer.domElement.setAttribute("aria-label", "Pac-Man maze");
+gameRoot.appendChild(renderer.domElement);
 
 // Ambient and directional lighting for a dungeon feel
 const ambientLight = new THREE.AmbientLight(0x404040, 0.5); // Dim ambient light
@@ -316,7 +319,7 @@ scoreDisplay.style.fontSize = "20px";
 scoreDisplay.style.fontWeight = "bold";
 scoreDisplay.style.textShadow = "0 1px 3px rgba(0, 0, 0, 0.8)";
 scoreDisplay.style.zIndex = "10";
-document.body.appendChild(scoreDisplay);
+gameRoot.appendChild(scoreDisplay);
 
 const statusDisplay = document.createElement("div");
 statusDisplay.style.position = "fixed";
@@ -329,7 +332,7 @@ statusDisplay.style.fontWeight = "bold";
 statusDisplay.style.textShadow = "0 1px 3px rgba(0, 0, 0, 0.8)";
 statusDisplay.style.zIndex = "10";
 statusDisplay.style.display = "none";
-document.body.appendChild(statusDisplay);
+gameRoot.appendChild(statusDisplay);
 
 const resetButton = document.createElement("button");
 resetButton.textContent = "Reset";
@@ -346,7 +349,22 @@ resetButton.style.fontSize = "14px";
 resetButton.style.fontWeight = "bold";
 resetButton.style.cursor = "pointer";
 resetButton.style.zIndex = "10";
-document.body.appendChild(resetButton);
+gameRoot.appendChild(resetButton);
+
+// Screen reader announcements. Score changes wait for a pause in eating so
+// they do not flood the listener.
+const announcer = document.getElementById("announcer");
+let scoreAnnounceTimer = null;
+
+function announce(message) {
+  clearTimeout(scoreAnnounceTimer);
+  announcer.textContent = message;
+}
+
+function announceScoreSoon() {
+  clearTimeout(scoreAnnounceTimer);
+  scoreAnnounceTimer = setTimeout(() => announce(`Score: ${score}`), 1000);
+}
 
 function setStatusMessage(message = "") {
   if (!message) {
@@ -356,10 +374,12 @@ function setStatusMessage(message = "") {
   }
   statusDisplay.textContent = message;
   statusDisplay.style.display = "block";
+  announce(`${message}. Score: ${score}`);
 }
 
 function updateScoreDisplay() {
   scoreDisplay.textContent = `Score: ${score}`;
+  announceScoreSoon();
 }
 
 updateScoreDisplay();

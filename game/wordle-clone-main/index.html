@@ -19,8 +19,11 @@
     </style>
   </head>
   <body>
-    <div class="alert-container" data-alert-container></div>
-    <div data-guess-grid class="guess-grid">
+    <main>
+    <h1 class="sr-only">Wordle Clone</h1>
+    <div class="alert-container" data-alert-container role="status"></div>
+    <div class="sr-only" data-guess-result role="status"></div>
+    <div data-guess-grid class="guess-grid" role="group" aria-label="Guesses">
       <div class="tile"></div>
       <div class="tile"></div>
       <div class="tile"></div>
@@ -52,7 +55,7 @@
       <div class="tile"></div>
       <div class="tile"></div>
     </div>
-    <div data-keyboard class="keyboard">
+    <div data-keyboard class="keyboard" role="group" aria-label="Keyboard">
       <button class="key" data-key="Q">Q</button>
       <button class="key" data-key="W">W</button>
       <button class="key" data-key="E">E</button>
@@ -82,8 +85,9 @@
       <button class="key" data-key="B">B</button>
       <button class="key" data-key="N">N</button>
       <button class="key" data-key="M">M</button>
-      <button data-delete class="key large">
+      <button data-delete class="key large" aria-label="Delete">
         <svg
+          aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           height="24"
           viewBox="0 0 24 24"
@@ -97,11 +101,12 @@
       </button>
     </div>
     <section class="guess-stats" data-guess-stats aria-live="polite"></section>
-    <div class="footer-text">
+    </main>
+    <footer class="footer-text">
       Made by
       <a href="https://github.com/WebDevSimplified" target="_blank">
         WebDevSimplified
       </a>
-    </div>
+    </footer>
   </body>
 </html>

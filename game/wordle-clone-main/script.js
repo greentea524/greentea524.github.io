@@ -15297,6 +15297,12 @@ const keyboard = document.querySelector("[data-keyboard]");
 const alertContainer = document.querySelector("[data-alert-container]");
 const guessGrid = document.querySelector("[data-guess-grid]");
 const guessStatsContainer = document.querySelector("[data-guess-stats]");
+const guessResult = document.querySelector("[data-guess-result]");
+const RESULT_LABELS = {
+  correct: "correct",
+  "wrong-location": "in the word, wrong position",
+  wrong: "not in the word",
+};
 const targetWord = getRandomTargetWord();
 const guessStatsStorageKey = "wordleCloneGuessDistribution";
 
@@ -15429,6 +15435,10 @@ function startInteraction() {
   document.addEventListener("keydown", handleKeyPress);
 }
 
+// Keep mouse clicks from focusing on-screen keys, so Enter still submits the
+// guess after clicking letters. Keyboard users can still tab to each key.
+keyboard.addEventListener("mousedown", (e) => e.preventDefault());
+
 function stopInteraction() {
   document.removeEventListener("click", handleMouseClick);
   document.removeEventListener("keydown", handleKeyPress);
@@ -15445,7 +15455,7 @@ function handleMouseClick(e) {
     return;
   }
 
-  if (e.target.matches("[data-delete]")) {
+  if (e.target.closest("[data-delete]")) {
     deleteKey();
     return;
   }
@@ -15453,6 +15463,8 @@ function handleMouseClick(e) {
 
 function handleKeyPress(e) {
   if (e.key === "Enter") {
+    // A focused button or link handles Enter itself.
+    if (e.target.closest("button, a")) return;
     submitGuess();
     return;
   }
@@ -15532,6 +15544,7 @@ function flipTile(tile, index, array, guess) {
         tile.dataset.state = "wrong";
         key.classList.add("wrong");
       }
+      labelResult(tile, key, letter);
 
       if (index === array.length - 1) {
         tile.addEventListener(
@@ -15546,6 +15559,17 @@ function flipTile(tile, index, array, guess) {
     },
     { once: true },
   );
+}
+
+function labelResult(tile, key, letter) {
+  const name = letter.toUpperCase();
+  tile.setAttribute("role", "img");
+  tile.setAttribute("aria-label", `${name}, ${RESULT_LABELS[tile.dataset.state]}`);
+
+  const best = ["correct", "wrong-location", "wrong"].find((state) =>
+    key.classList.contains(state),
+  );
+  key.setAttribute("aria-label", `${name}, ${RESULT_LABELS[best]}`);
 }
 
 function getActiveTiles() {
@@ -15581,6 +15605,10 @@ function shakeTiles(tiles) {
 }
 
 function checkWinLose(guess, tiles) {
+  guessResult.textContent = tiles
+    .map((tile) => tile.getAttribute("aria-label"))
+    .join(". ");
+
   if (guess === targetWord) {
     recordWinByGuess(getGuessNumber(tiles));
     showAlert("You Win", 5000);

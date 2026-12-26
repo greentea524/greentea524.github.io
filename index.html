@@ -4,9 +4,9 @@
 <head>
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1, maximum-scale=1" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<title>David Phong</title>
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
 	<link href="https://fonts.googleapis.com/css?family=Lato:300,900" rel="stylesheet">
 	<link rel="stylesheet" href="assets/styles/styles.css">
 	<link rel="icon" type="image/png" href="favicon.ico">
@@ -24,17 +24,17 @@
 <body>
 	<main id="about">
 		<div class="profile-photo" style="background-image: url(assets/images/Tigerchibi.png);"></div>
-		<h3>Hi, I'm David. I...<br> <span id="writing-text"></span></h3>
+		<h1>Hi, I'm David. I...<br> <span class="sr-only">am a Software Engineer, love everything about code, and solve problems.</span><span class="typed-line" aria-hidden="true"><span id="writing-text"></span></span></h1>
 		<nav class="cta">
-			<a class="my-button cta-button primary" href="https://greentea524.github.io/portfolio/"><i class="fa fa-folder"></i> Portfolio</a>
-			<a class="my-button cta-button" href="https://greentea524.github.io/vite-project/"><i class="fa fa-link"></i> Test App</a>
-			<a class="my-button cta-button" href="https://greentea524.github.io/games/"><i class="fa fa-gamepad"></i> Web Games</a>
-			<a class="my-button cta-button" href="https://greentea524.github.io/nextjs-blog/"><i class="fa fa-book"></i> Blog</a>
-			<a class="my-button cta-button" href="https://github.com/greentea524" target="_blank" rel="noopener"><i class="fa fa-github-alt"></i> GitHub</a>
+			<a class="my-button cta-button primary" href="https://greentea524.github.io/portfolio/"><i class="fa fa-folder" aria-hidden="true"></i> Portfolio</a>
+			<a class="my-button cta-button" href="https://greentea524.github.io/vite-project/"><i class="fa fa-link" aria-hidden="true"></i> Test App</a>
+			<a class="my-button cta-button" href="https://greentea524.github.io/games/"><i class="fa fa-gamepad" aria-hidden="true"></i> Web Games</a>
+			<a class="my-button cta-button" href="https://greentea524.github.io/nextjs-blog/"><i class="fa fa-book" aria-hidden="true"></i> Blog</a>
+			<a class="my-button cta-button" href="https://github.com/greentea524" target="_blank" rel="noopener"><i class="fa fa-github-alt" aria-hidden="true"></i> GitHub</a>
 		</nav>
 	</main>
 
-	<script src="bower_components/typed.js/dist/typed.min.js" charset="utf-8"></script>
+	<script src="assets/vendor/typed-1.1.7.min.js" charset="utf-8"></script>
 	<script src="assets/scripts/app.js" charset="utf-8"></script>
 </body>
 

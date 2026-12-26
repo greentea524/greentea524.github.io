@@ -21,7 +21,7 @@ body {
 	text-align: center;
 }
 
-#about h3 {
+#about h1 {
 	font-family: "Lato", sans-serif;
 	font-weight: 900;
 	font-size: 1.75rem;
@@ -32,6 +32,23 @@ body {
 #about span {
 	font-weight: 300;
 	font-size: .7em;
+}
+
+#about .typed-line {
+	font-size: 1em;
+	font-weight: inherit;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
 }
 
 .profile-photo {
@@ -77,19 +94,24 @@ body {
 
 .cta .cta-button:hover, .cta .cta-button:focus {
 	box-shadow: 0 5px 11px 0 rgba(0, 0, 0, 0.18), 0 4px 14px 1px rgba(0, 0, 0, 0.15);
-	background-color: rgba(255, 103, 68, 0.91);
+	background-color: #cc4b37;
 	color: white;
-	outline: 0;
+}
+
+.cta .cta-button:focus-visible {
+	outline: 3px solid #212529;
+	outline-offset: 3px;
 }
 
 .cta .cta-button.primary {
-	background-color: rgba(255, 103, 68, 0.91);
+	background-color: #cc4b37;
+	border-color: #cc4b37;
 	color: white;
 }
 
 .cta .cta-button.primary:hover, .cta .cta-button.primary:focus {
-	background-color: #cc4b37;
-	border-color: #cc4b37;
+	background-color: #a93a29;
+	border-color: #a93a29;
 }
 
 .cta-button .fa {

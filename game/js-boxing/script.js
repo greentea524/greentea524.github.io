@@ -78,9 +78,12 @@ class FightRenderer {
     canvas.style.height = "100%";
     parentEl.innerHTML = "";
     parentEl.appendChild(canvas);
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", "Animated boxing ring");
     this.canvas = canvas;
 
     this.engine = new BABYLON.Engine(canvas, true, { stencil: true });
+    this.engine.canvasTabIndex = 0; // Babylon defaults to 1, which breaks tab order
     this.scene = new BABYLON.Scene(this.engine);
     this.scene.clearColor = BABYLON.Color4.FromHexString("#0f141bff");
 

@@ -9,22 +9,23 @@
   <script src="js/script.js" type="module"></script>
   <link rel="stylesheet" href="css/odometer-theme-default.css" />
   <script src="js/odometer.min.js"></script>
-  <link rel="stylesheet" href="//code.jquery.com/mobile/1.5.0-alpha.1/jquery.mobile-1.5.0-alpha.1.min.css">
-  <script src="//code.jquery.com/jquery-3.2.1.min.js"></script>
-  <script src="//code.jquery.com/mobile/1.5.0-alpha.1/jquery.mobile-1.5.0-alpha.1.min.js"></script>
 
   <link rel="icon"
   type="image/png"
   href="../../favicon.ico">
 </head>
 <body>
-  <div class="game-text">Score: <span class="scoreboard odometer"></span></div>
+<main>
+  <h1 class="sr-only">2048</h1>
+  <div class="game-text" aria-hidden="true">Score: <span class="scoreboard odometer"></span></div>
+  <div class="sr-only" data-score-status role="status">Score: 0</div>
   <div id="game-board"></div>
   <div class="footer-text">
       Modified by David P. | Made by
       <a href="https://github.com/WebDevSimplified" target="_blank"> WebDevSimplified </a>
       <br>Use arrow keys or swipe action if in mobile view.
   </div>
+</main>
 
 </body>
 </html>
